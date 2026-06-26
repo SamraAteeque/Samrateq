@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { about } from '../data/content'
 import { gsap, ScrollTrigger } from '../lib/gsapSetup'
-import portraitImg from '../assets/samra-portrait.jpg'
-import workspaceImg from '../assets/about-workspace.png'
+import portraitImg from '../assets/about-workspace.png'
+import workspaceImg from '../assets/about-workspace2.png'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -80,14 +80,19 @@ export default function About() {
       {/* Top-Right Image (Workspace) */}
       <motion.div 
         style={{ y: yRight }}
-        className="hidden lg:block absolute top-12 right-[6%] xl:right-[10%] w-[20%] max-w-[270px] aspect-[3/4.2] z-20"
+        drag
+        dragConstraints={{ left: -150, right: 150, top: -150, bottom: 150 }}
+        dragElastic={0.4}
+        whileDrag={{ scale: 1.05, zIndex: 50 }}
+        className="hidden lg:block absolute top-12 right-[6%] xl:right-[10%] w-[20%] max-w-[270px] aspect-[3/4.2] z-20 cursor-grab active:cursor-grabbing"
+        data-cursor-text="DRAG"
       >
-        <div className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-2xl bg-white p-2.5 transition-all duration-500 hover:-rotate-1 hover:scale-[1.02] hover:shadow-crimson/10 hover:border-crimson/25">
+        <div className="animate-float-gentle w-full h-full relative group overflow-hidden rounded-xl border border-ink/10 shadow-2xl bg-white p-2.5 transition-all duration-500 hover:-rotate-1 hover:scale-[1.02] hover:shadow-crimson/10 hover:border-crimson/25">
           <div className="relative w-full h-full overflow-hidden rounded-lg">
             <img 
               src={workspaceImg} 
               alt="Creative Workspace Setup" 
-              className="w-full h-full object-cover scale-102 group-hover:scale-100 transition-transform duration-700 ease-out"
+              className="w-full h-full object-cover scale-102 group-hover:scale-100 transition-transform duration-700 ease-out pointer-events-none select-none"
             />
           </div>
           <div className="absolute bottom-4 left-4 font-mono text-[9px] text-paper bg-ink/85 px-2.5 py-1 rounded tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -99,14 +104,19 @@ export default function About() {
       {/* Bottom-Left Image (Portrait) */}
       <motion.div 
         style={{ y: yLeft }}
-        className="hidden lg:block absolute bottom-12 left-[6%] xl:left-[10%] w-[20%] max-w-[270px] aspect-[3/4.2] z-20"
+        drag
+        dragConstraints={{ left: -150, right: 150, top: -150, bottom: 150 }}
+        dragElastic={0.4}
+        whileDrag={{ scale: 1.05, zIndex: 50 }}
+        className="hidden lg:block absolute bottom-12 left-[6%] xl:left-[10%] w-[20%] max-w-[270px] aspect-[3/4.2] z-20 cursor-grab active:cursor-grabbing"
+        data-cursor-text="DRAG"
       >
-        <div className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-2xl bg-white p-2.5 transition-all duration-500 hover:rotate-1 hover:scale-[1.02] hover:shadow-crimson/10 hover:border-crimson/25">
+        <div className="animate-float-slow w-full h-full relative group overflow-hidden rounded-xl border border-ink/10 shadow-2xl bg-white p-2.5 transition-all duration-500 hover:rotate-1 hover:scale-[1.02] hover:shadow-crimson/10 hover:border-crimson/25">
           <div className="relative w-full h-full overflow-hidden rounded-lg">
             <img 
               src={portraitImg} 
               alt="Samra Ateeque Portrait" 
-              className="w-full h-full object-cover scale-102 group-hover:scale-100 transition-transform duration-700 ease-out"
+              className="w-full h-full object-cover scale-102 group-hover:scale-100 transition-transform duration-700 ease-out pointer-events-none select-none"
             />
           </div>
           <div className="absolute bottom-4 left-4 font-mono text-[9px] text-paper bg-ink/85 px-2.5 py-1 rounded tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -119,7 +129,7 @@ export default function About() {
       <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center">
         
         {/* CENTER CONTENT COLUMN */}
-        <div className="w-full max-w-2xl flex flex-col items-center text-center px-0 md:px-4">
+        <div className="w-full max-w-2xl flex flex-col items-center text-center px-0 md:px-4 animate-float-card">
           <motion.p
             initial="hidden"
             whileInView="show"
@@ -191,13 +201,18 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
-            className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-xl bg-white p-2 aspect-[3/4]"
+            drag
+            dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }}
+            dragElastic={0.4}
+            whileDrag={{ scale: 1.05, zIndex: 50 }}
+            className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-xl bg-white p-2 aspect-[3/4] cursor-grab active:cursor-grabbing"
+            data-cursor-text="DRAG"
           >
-            <div className="relative w-full h-full overflow-hidden rounded-lg">
+            <div className="animate-float-gentle w-full h-full relative overflow-hidden rounded-lg">
               <img 
                 src={portraitImg} 
                 alt="Samra Ateeque Portrait" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover pointer-events-none select-none"
               />
             </div>
           </motion.div>
@@ -208,13 +223,18 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-xl bg-white p-2 aspect-[3/4]"
+            drag
+            dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }}
+            dragElastic={0.4}
+            whileDrag={{ scale: 1.05, zIndex: 50 }}
+            className="relative group overflow-hidden rounded-xl border border-ink/10 shadow-xl bg-white p-2 aspect-[3/4] cursor-grab active:cursor-grabbing"
+            data-cursor-text="DRAG"
           >
-            <div className="relative w-full h-full overflow-hidden rounded-lg">
+            <div className="animate-float-slow w-full h-full relative overflow-hidden rounded-lg">
               <img 
                 src={workspaceImg} 
                 alt="Creative Workspace Setup" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover pointer-events-none select-none"
               />
             </div>
           </motion.div>

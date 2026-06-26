@@ -21,6 +21,44 @@ const letterVariant = {
   },
 }
 
+function WordReveal({ text, delay = 0, className = "" }) {
+  const words = text.split(" ")
+  
+  const container = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: delay,
+      },
+    },
+  }
+  
+  const child = {
+    hidden: { opacity: 0, y: 6 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.4, ease: [0.215, 0.61, 0.355, 1] },
+    },
+  }
+
+  return (
+    <motion.span
+      variants={container}
+      initial="hidden"
+      animate="visible"
+      className={`inline-flex flex-wrap ${className}`}
+    >
+      {words.map((word, index) => (
+        <motion.span key={index} variants={child} className="inline-block mr-[0.25em]">
+          {word}
+        </motion.span>
+      ))}
+    </motion.span>
+  )
+}
+
 export default function Hero() {
   return (
     <section
@@ -38,13 +76,30 @@ export default function Hero() {
 
       {/* Top Labels */}
       <div className="relative w-full flex justify-between items-center z-40 select-none pt-4">
-        <span className="font-mono text-[9px] md:text-[10px] tracking-[0.25em] text-paper/60 uppercase">
-          Full-Stack Developer
-        </span>
-        <a href="#about" className="group flex items-center gap-2 pointer-events-auto">
-          <span className="font-mono text-[9px] md:text-[10px] tracking-[0.25em] text-paper/60 group-hover:text-white transition-colors uppercase">Creative Portfolio</span>
-          <span className="text-paper/60 group-hover:text-white transition-transform group-hover:translate-x-1 duration-300">→</span>
-        </a>
+        <div className="animate-float-c1">
+          <WordReveal
+            text="Full-Stack Developer"
+            delay={0.2}
+            className="font-mono text-[9px] md:text-[10px] tracking-[0.25em] text-paper/60 uppercase"
+          />
+        </div>
+        <div className="animate-float-c2">
+          <a href="#about" className="group flex items-center gap-2 pointer-events-auto">
+            <WordReveal
+              text="Creative Portfolio"
+              delay={0.3}
+              className="font-mono text-[9px] md:text-[10px] tracking-[0.25em] text-paper/60 group-hover:text-white transition-colors uppercase"
+            />
+            <motion.span
+              initial={{ opacity: 0, x: -4 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.7, duration: 0.4 }}
+              className="text-paper/60 group-hover:text-white transition-transform group-hover:translate-x-1 duration-300"
+            >
+              →
+            </motion.span>
+          </a>
+        </div>
       </div>
 
       {/* Center 3D Layering Container */}
@@ -112,13 +167,29 @@ export default function Hero() {
 
       {/* Bottom Labels */}
       <div className="relative w-full flex justify-between items-end z-40 select-none pb-4">
-        <div className="flex flex-col gap-1 items-start">
-          <span className="font-mono text-[9px] tracking-widest text-crimson-bright/70 uppercase"> Lucknow, India </span>
-          <span className="font-display italic text-sm md:text-base text-paper/90">Samra Ateeque</span>
+        <div className="flex flex-col gap-1 items-start animate-float-c3">
+          <WordReveal
+            text="Lucknow, India"
+            delay={0.5}
+            className="font-mono text-[9px] tracking-widest text-crimson-bright/70 uppercase"
+          />
+          <WordReveal
+            text="Samra Ateeque"
+            delay={0.7}
+            className="font-display italic text-sm md:text-base text-paper/90"
+          />
         </div>
-        <div className="flex flex-col gap-1 items-end">
-          <span className="font-mono text-[9px] tracking-widest text-crimson-bright/70 uppercase">Creative Code</span>
-          <span className="font-mono text-[10px] md:text-xs text-paper/70 tracking-wide">samrateq.com</span>
+        <div className="flex flex-col gap-1 items-end animate-float-c4">
+          <WordReveal
+            text="Creative Code"
+            delay={0.6}
+            className="font-mono text-[9px] tracking-widest text-crimson-bright/70 uppercase justify-end"
+          />
+          <WordReveal
+            text="samrateq.com"
+            delay={0.8}
+            className="font-mono text-[10px] md:text-xs text-paper/70 tracking-wide justify-end"
+          />
         </div>
       </div>
     </section>
